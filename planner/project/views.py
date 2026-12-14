@@ -22,7 +22,7 @@ from rest_framework.response import Response
 
 from django.db import transaction
 
-
+from .paginations import CustomPagination
 
 # Create your views here.
 
@@ -32,6 +32,8 @@ class ProjectListCreateView(ListCreateAPIView):
     queryset = Project.objects.filter(active_status =True)
 
     serializer_class = ProjectSerializer
+
+    pagination_class = CustomPagination
 
     authentication_classes = [JWTAuthentication]
 
@@ -84,6 +86,8 @@ class AssignedProjectListCreateView(ListCreateAPIView):
     queryset = AssignedProject.objects.filter(active_status=True).select_related('project','coordinator').prefetch_related('developers')
 
     serializer_class = AssignedProjectSerializer
+
+    pagination_class = CustomPagination
 
     authentication_classes = [JWTAuthentication]
 
@@ -170,6 +174,8 @@ class AssignedProjectRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
 
 
 class TaskListCreateView(ListCreateAPIView):
+
+     pagination_class = CustomPagination
 
      serializer_class = TaskSerializer
 
